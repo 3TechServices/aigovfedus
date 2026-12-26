@@ -1,0 +1,19 @@
+uuid: 74dd5de3-4a68-43a6-9b87-9e5ce5b98dad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_resource_category
+    - node.type.resource_form
+id: node.resource_form.field_resource_category
+field_name: field_resource_category
+entity_type: node
+bundle: resource_form
+label: Category
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

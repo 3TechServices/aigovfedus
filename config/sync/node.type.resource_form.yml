@@ -1,0 +1,11 @@
+uuid: 4d5e62b8-dbc8-4f10-b7dd-ff7ed265db6a
+langcode: en
+status: true
+dependencies: {  }
+name: 'Resource / Form'
+type: resource_form
+description: 'Forms, guides, and directories.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

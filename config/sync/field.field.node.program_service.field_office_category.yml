@@ -1,0 +1,19 @@
+uuid: 12e3aed7-65d2-4cca-96d3-45497341b860
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_office_category
+    - node.type.program_service
+id: node.program_service.field_office_category
+field_name: field_office_category
+entity_type: node
+bundle: program_service
+label: 'Office Category'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

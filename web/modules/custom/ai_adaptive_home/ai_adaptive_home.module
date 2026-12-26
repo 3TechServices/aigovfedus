@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for AI Adaptive Homepage.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function ai_adaptive_home_theme(): array {
+  return [
+    'ai_adaptive_home_page' => [
+      'variables' => [
+        'query' => '',
+        'is_adaptive' => FALSE,
+        'ai_summary' => '',
+        'sections' => [],
+        'example_queries' => [],
+        'reset_url' => '/',
+        'api_url' => '/adaptive-home/api',
+      ],
+    ],
+  ];
+}

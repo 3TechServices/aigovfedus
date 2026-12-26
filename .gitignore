@@ -1,0 +1,25 @@
+# Ignore the vendor folder (installed via composer on deploy)
+/vendor/
+
+# Ignore uploaded assets and SQLite database
+/web/sites/default/files/*
+*.sqlite
+*.sqlite-*
+.ht.sqlite
+
+# Ignore environment and node files
+/.env.local
+/.env.production
+node_modules/
+
+# Ignore Drupal's generated settings
+/web/sites/default/settings.php
+/web/sites/default/settings.local.php
+
+# OS & IDE
+.DS_Store
+*/.DS_Store
+*/**/.DS_Store
+*.code-workspace
+.idea/
+.vscode/

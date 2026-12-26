@@ -1,0 +1,11 @@
+uuid: 41c7c5e0-9b87-429f-b56b-c9051c211805
+langcode: en
+status: true
+dependencies:
+  module:
+    - ai_logging
+id: ai_log.token
+label: Token
+description: null
+targetEntityType: ai_log
+cache: true

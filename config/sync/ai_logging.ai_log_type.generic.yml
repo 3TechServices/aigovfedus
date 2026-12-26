@@ -1,0 +1,8 @@
+uuid: bfb1e23c-4090-48b9-9212-3f8ba1accb15
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1Dx7U2HWIzQArq3FJA7qpXjKy5fLAQHadkpAUGa8_5w
+label: Generic
+id: generic

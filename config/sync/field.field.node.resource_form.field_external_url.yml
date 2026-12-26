@@ -1,0 +1,19 @@
+uuid: ddbfc9df-be6d-4576-8a32-089636efa90b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_external_url
+    - node.type.resource_form
+id: node.resource_form.field_external_url
+field_name: field_external_url
+entity_type: node
+bundle: resource_form
+label: 'Resource URL'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,11 @@
+uuid: 3f0e2282-dae5-4753-9f75-c31b733a3ce8
+langcode: en
+status: true
+dependencies:
+  module:
+    - ai_api_explorer
+id: ai_api_explorer_run.token
+label: Token
+description: null
+targetEntityType: ai_api_explorer_run
+cache: true

@@ -1,0 +1,24 @@
+uuid: cc0b405d-a1bc-4bdd-90b7-e5c0cc1bdbb5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_related_region
+    - node.type.program_service
+    - node.type.regional_office
+id: node.program_service.field_related_region
+field_name: field_related_region
+entity_type: node
+bundle: program_service
+label: 'Related Regional Offices'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      regional_office: regional_office
+field_type: entity_reference

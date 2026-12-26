@@ -1,0 +1,11 @@
+uuid: 89d91b34-6ac8-49b3-8faf-7efff5cd06ea
+langcode: en
+status: true
+dependencies:
+  module:
+    - ai_automators
+id: automator_chain.token
+label: Token
+description: null
+targetEntityType: automator_chain
+cache: true

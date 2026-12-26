@@ -1,0 +1,8 @@
+name: 'AI Adaptive Homepage'
+type: module
+description: 'Hybrid AI-adaptive homepage that dynamically composes relevant content sections based on user search intent.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - ai:ai
+  - drupal:node

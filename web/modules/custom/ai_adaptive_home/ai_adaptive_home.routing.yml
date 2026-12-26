@@ -1,0 +1,14 @@
+ai_adaptive_home.front:
+  path: '/adaptive-home'
+  defaults:
+    _controller: '\Drupal\ai_adaptive_home\Controller\AdaptiveHomeController::build'
+    _title: 'Indian Affairs — Adaptive Portal'
+  requirements:
+    _permission: 'access content'
+
+ai_adaptive_home.api:
+  path: '/adaptive-home/api'
+  defaults:
+    _controller: '\Drupal\ai_adaptive_home\Controller\AdaptiveHomeController::api'
+  requirements:
+    _permission: 'access content'

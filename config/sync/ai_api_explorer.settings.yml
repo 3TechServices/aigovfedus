@@ -1,0 +1,6 @@
+_core:
+  default_config_hash: sT2M7UPn-bwHMMOw6dy6ozDWs0naCQKU-ieVGOdSo0w
+history:
+  enabled: false
+  max_runs: 50
+  max_age: 30

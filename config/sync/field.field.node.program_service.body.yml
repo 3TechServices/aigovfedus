@@ -1,0 +1,24 @@
+uuid: 5851edec-7658-4caf-950a-0c426d56aa5e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.program_service
+  module:
+    - text_with_summary
+id: node.program_service.body
+field_name: body
+entity_type: node
+bundle: program_service
+label: 'Description & Eligibility'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

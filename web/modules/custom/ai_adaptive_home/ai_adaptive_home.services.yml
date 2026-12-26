@@ -1,0 +1,7 @@
+services:
+  ai_adaptive_home.planner:
+    class: Drupal\ai_adaptive_home\Service\AdaptiveHomePlanner
+    arguments:
+      - '@entity_type.manager'
+      - '@ai.provider'
+      - '@logger.factory'

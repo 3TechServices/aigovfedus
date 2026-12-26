@@ -1,0 +1,10 @@
+uuid: 750b816d-026f-4ac8-8d4e-2ca81c2c7dac
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: q7pDV2d9qFh1IVqvymOxUUYGSziZDeg961wURC0cSLs
+id: medium
+label: 'Default medium date'
+locked: false
+pattern: 'D, j M Y - H:i'

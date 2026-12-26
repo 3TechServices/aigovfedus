@@ -1,0 +1,11 @@
+uuid: 797f9ae8-d658-4a89-840a-723c34bba3b8
+langcode: en
+status: true
+dependencies:
+  module:
+    - ai_logging
+id: ai_log_type.token
+label: Token
+description: null
+targetEntityType: ai_log_type
+cache: true

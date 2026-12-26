@@ -1,0 +1,6 @@
+adaptive_home:
+  css:
+    theme:
+      css/adaptive-home.css: {}
+  js:
+    js/adaptive-home.js: {}

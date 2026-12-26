@@ -1,0 +1,24 @@
+uuid: 6c83f8fa-bb63-438e-85b0-011ecb36203c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.regional_office
+  module:
+    - text_with_summary
+id: node.regional_office.body
+field_name: body
+entity_type: node
+bundle: regional_office
+label: Overview
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

@@ -1,0 +1,101 @@
+<div class="adaptive-home{{ is_adaptive ? ' is-adaptive' : '' }}" data-api-url="{{ api_url }}" data-reset-url="{{ reset_url }}">
+  <section class="adaptive-hero">
+    <div class="adaptive-hero__inner">
+      <p class="adaptive-hero__eyebrow">Hybrid AI Portal &bull; Bureau of Indian Affairs POC</p>
+      <h1 class="adaptive-hero__title">What can we help you find today?</h1>
+      <p class="adaptive-hero__subtitle">
+        Ask a question in plain language to reshape this page around your needs—or use the main menu above to browse anytime.
+      </p>
+
+      <form class="adaptive-search-form" method="get" action="{{ reset_url }}">
+        <label class="visually-hidden" for="adaptive-query-input">Ask a question or search</label>
+        <input
+          id="adaptive-query-input"
+          class="adaptive-search-form__input"
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="e.g., I want to know my region and region office information"
+        />
+        <button class="adaptive-search-form__submit" type="submit">Ask AI</button>
+      </form>
+
+      <div class="adaptive-examples">
+        <span class="adaptive-examples__label">Try:</span>
+        {% for example in example_queries %}
+          <a class="adaptive-examples__chip" href="{{ reset_url }}?q={{ example|url_encode }}">{{ example }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="adaptive-loading" id="adaptive-loading" hidden>
+    <span class="adaptive-loading__spinner" aria-hidden="true"></span>
+    <span class="adaptive-loading__text">Assembling your personalized view&hellip;</span>
+  </div>
+
+  <div class="adaptive-results" id="adaptive-results" aria-live="polite">
+    {% if is_adaptive %}
+      <section class="adaptive-banner">
+        <div class="adaptive-banner__row">
+          <div class="adaptive-banner__content">
+            <span class="adaptive-badge">AI Summary</span>
+            {% if ai_summary %}
+              <p class="adaptive-banner__summary">{{ ai_summary }}</p>
+            {% endif %}
+          </div>
+          <a class="adaptive-reset-btn" href="{{ reset_url }}">Reset view</a>
+        </div>
+      </section>
+    {% endif %}
+
+    {% if sections is empty %}
+      <div class="adaptive-empty">
+        <p>No matching sections were found for &ldquo;{{ query }}&rdquo;. Try another question or <a class="adaptive-reset-inline" href="{{ reset_url }}">reset to the default homepage</a>.</p>
+      </div>
+    {% else %}
+      {% for section in sections %}
+        <section class="adaptive-section">
+          <header class="adaptive-section__header">
+            <h2 class="adaptive-section__title">{{ section.heading }}</h2>
+            {% if section.subtitle %}
+              <p class="adaptive-section__subtitle">{{ section.subtitle }}</p>
+            {% endif %}
+          </header>
+
+          <div class="adaptive-grid">
+            {% for item in section.items %}
+              <article class="adaptive-card adaptive-card--{{ item.type }}">
+                <span class="adaptive-card__type">{{ item.type_label }}</span>
+                <h3 class="adaptive-card__title">
+                  <a href="{{ item.url }}">{{ item.title }}</a>
+                </h3>
+                {% if item.summary %}
+                  <p class="adaptive-card__summary">{{ item.summary }}</p>
+                {% endif %}
+
+                {% if item.meta is not empty %}
+                  <dl class="adaptive-card__meta">
+                    {% for field in item.meta %}
+                      <div class="adaptive-card__meta-row">
+                        <dt>{{ field.label }}:</dt>
+                        <dd>{{ field.value|nl2br }}</dd>
+                      </div>
+                    {% endfor %}
+                  </dl>
+                {% endif %}
+
+                <div class="adaptive-card__actions">
+                  <a class="adaptive-card__link" href="{{ item.url }}">View details &rarr;</a>
+                  {% if item.external_url %}
+                    <a class="adaptive-card__link adaptive-card__link--ext" href="{{ item.external_url }}" target="_blank" rel="noopener">Official resource &#8599;</a>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>

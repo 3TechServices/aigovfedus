@@ -1,0 +1,19 @@
+uuid: 7518c290-ba9d-42fc-ad17-42e03ae34ed6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone
+    - node.type.regional_office
+id: node.regional_office.field_phone
+field_name: field_phone
+entity_type: node
+bundle: regional_office
+label: Phone
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

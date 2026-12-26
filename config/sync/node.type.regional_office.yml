@@ -1,0 +1,11 @@
+uuid: 9778c4ca-6b5c-4a00-8eec-04513827c561
+langcode: en
+status: true
+dependencies: {  }
+name: 'Regional Office'
+type: regional_office
+description: 'BIA Regional Office contact, director, and jurisdiction details.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: en
+uuid: 3c86b7f8-7c2a-4648-9991-58b581c67c3a
+name: 'Drupal AI'
+mail: admin@example.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /adaptive-home
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

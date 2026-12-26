@@ -1,0 +1,135 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\Tests\ai_automators\Unit;
+
+use Drupal\Core\Session\AccountProxy;
+use Drupal\Core\Template\TwigEnvironment;
+use Drupal\Core\Utility\Token;
+use Drupal\ai_automators\AiPromptHelper;
+use Drupal\Tests\UnitTestCase;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
+
+/**
+ * Tests AiPromptHelper::renderPrompt() escaping behavior.
+ *
+ * @group ai_automators
+ * @coversDefaultClass \Drupal\ai_automators\AiPromptHelper
+ */
+#[Group('ai_automators')]
+#[CoversMethod(\Drupal\ai_automators\AiPromptHelper::class, 'renderPrompt')]
+#[AllowMockObjectsWithoutExpectations]
+class AiPromptHelperTest extends UnitTestCase {
+
+  /**
+   * Returns a real Twig environment with HTML autoescaping on (Drupal default).
+   */
+  protected function realTwigEnvironment(): TwigEnvironment {
+    $inner = new Environment(new ArrayLoader([]), ['autoescape' => 'html']);
+    // TwigEnvironment wraps a real Twig Environment; mock only the methods
+    // we need, delegating createTemplate() to the inner environment.
+    $twig = $this->createMock(TwigEnvironment::class);
+    $twig->method('createTemplate')
+      ->willReturnCallback(fn(string $t) => $inner->createTemplate($t));
+    return $twig;
+  }
+
+  /**
+   * Returns a helper instance backed by the real Twig environment.
+   */
+  protected function helper(): AiPromptHelper {
+    $user = $this->createStub(AccountProxy::class);
+    $token = $this->createStub(Token::class);
+    return new AiPromptHelper($this->realTwigEnvironment(), $user, $token);
+  }
+
+  /**
+   * @covers ::renderPrompt
+   */
+  #[Test]
+  public function testAmpersandInTokenValueIsNotEscaped(): void {
+    $helper = $this->helper();
+    $result = $helper->renderPrompt(
+      'Choose from: {{ options }}',
+      ['options' => 'Latin America & Caribbean, Europe'],
+    );
+    $this->assertSame('Choose from: Latin America & Caribbean, Europe', $result);
+  }
+
+  /**
+   * @covers ::renderPrompt
+   */
+  #[Test]
+  public function testAllHtmlSpecialCharsInTokenValueAreNotEscaped(): void {
+    $helper = $this->helper();
+    $result = $helper->renderPrompt(
+      'Value: {{ val }}',
+      ['val' => 'a & b < c > d " e \' f'],
+    );
+    $this->assertSame("Value: a & b < c > d \" e ' f", $result);
+  }
+
+  /**
+   * @covers ::renderPrompt
+   */
+  #[Test]
+  public function testHtmlEntitiesInPromptTemplateAreDecoded(): void {
+    // Prompt text saved via a form widget may arrive HTML-encoded.
+    $helper = $this->helper();
+    $result = $helper->renderPrompt(
+      'Use &quot;formal&quot; tone &amp; keep it short.',
+      [],
+    );
+    $this->assertSame('Use "formal" tone & keep it short.', $result);
+  }
+
+  /**
+   * @covers ::renderPrompt
+   */
+  #[Test]
+  public function testPlainPromptWithNoSpecialCharsIsUnchanged(): void {
+    $helper = $this->helper();
+    $result = $helper->renderPrompt(
+      'Summarize this text: {{ body }}',
+      ['body' => 'The quick brown fox.'],
+    );
+    $this->assertSame('Summarize this text: The quick brown fox.', $result);
+  }
+
+  /**
+   * @covers ::renderPrompt
+   */
+  #[Test]
+  public function testRawContextKeepsMarkupUnescaped(): void {
+    // raw_context is documented as including HTML, so markup has to survive.
+    $helper = $this->helper();
+    $result = $helper->renderPrompt(
+      "Context:\n{{ raw_context }}",
+      ['raw_context' => '<p>Tom &amp; Jerry&#039;s "best" episode</p>'],
+    );
+    $this->assertSame("Context:\n<p>Tom &amp; Jerry&#039;s \"best\" episode</p>", $result);
+    $this->assertStringNotContainsString('&lt;p&gt;', $result);
+    $this->assertStringNotContainsString('&amp;amp;', $result);
+  }
+
+  /**
+   * @covers ::renderPrompt
+   */
+  #[Test]
+  public function testDecodedContextIsNotReEscaped(): void {
+    // The value generateTokens() produces for the context token.
+    $helper = $this->helper();
+    $result = $helper->renderPrompt(
+      '{{ context }}',
+      ['context' => 'Tom & Jerry\'s "best" episode'],
+    );
+    $this->assertSame('Tom & Jerry\'s "best" episode', $result);
+  }
+
+}
